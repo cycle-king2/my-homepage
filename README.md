@@ -36,12 +36,20 @@ my-homepage/
 │   ├── nav.js
 │   ├── github.js
 │   └── form.js
-└── images/
+├──── images/
+    ├── 768Msize.png
+    ├── 1024size.png
+    ├── answerck.png
+    ├── api-200.png
+    ├── checkall.png
+    ├── dark-modecheck.png
+    ├── darkmode2.png
+    ├── email-error.png
+    ├── gitpush.png
     ├── profile.jpg
-    ├── desktop.png
-    ├── mobile.png
-    └── dark.png
-
+    ├── profileadp.png
+    └── profilephoto.png
+```
 
 
 ## 스크린 샷
@@ -50,7 +58,7 @@ my-homepage/
 
 
 ![모바일(반응형) 화면](./images/768Msize.png)
-(./images/1024size.png)
+![모바일(반응형) 화면2](./images/1024size.png)
 
 
 ![다크 모드 화면](./images/dark-modecheck.png)
@@ -69,4 +77,4 @@ API 엔드포인트: https://api.github.com/users/cycle-king2/repos?sort=updated
 ## 브라우저 확인 항목: DevTools Network 탭에서 정적 리소스(style.css, main.js, theme.js, nav.js, github.js, form.js, profile.jpg) 및 API 응답(200 또는 304) 확인
 
 ![결과화면](./images/email-error.png)
-![결과화면](./images/chek-all.png)
+![결과화면](./images/check-all.png)
