@@ -1,4 +1,3 @@
-cat <<'EOF' > ~/projects/portfolio/css/style.css
 :root {
   --bg: #ffffff;
   --surface: #f4f6f8;
@@ -171,4 +170,3 @@ body {
 @media (min-width: 1024px) {
   .section { padding: 5.5rem 1.5rem; }
 }
-EOF
