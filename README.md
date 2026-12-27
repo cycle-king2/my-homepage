@@ -88,20 +88,34 @@ my-homepage/
 
 ## 스크린 샷
 
-![데스크톱 화면](./images/profileadp.png)
-![모바일(반응형) 화면](./images/768Msize.png)
-![모바일(반응형) 화면2](./images/1024size.png)
-![다크 모드 화면](./images/dark-modecheck.png)
-![다크 모드 화면2](./images/darkmode2.png)
+- **데스크톱 화면** — 전체 레이아웃 및 히어로·소개 영역 확인
+  ![데스크톱 화면](./images/profileadp.png)
+
+- **모바일(반응형) 화면 (768px 기준)** — 내비게이션 및 카드 세로 배치 확인
+  ![모바일(반응형) 화면](./images/768Msize.png)
+
+- **태블릿/소형 데스크톱 화면 (1024px 기준)** — 그리드 확장 및 여백 전환 확인
+  ![모바일(반응형) 화면2](./images/1024size.png)
+
+- **다크 모드 화면 (1)** — 테마 전환 후 배경·텍스트 대비 확인
+  ![다크 모드 화면](./images/dark-modecheck.png)
+
+- **다크 모드 화면 (2)** — 카드 및 버튼 다크 테마 적용 확인
+  ![다크 모드 화면2](./images/darkmode2.png)
 
 ## 검증 기준값
 로컬 서버: `python3 -m http.server 5500` (`http://localhost:5500`)
 
 API 엔드포인트: `https://api.github.com/users/cycle-king2/repos?sort=updated&per_page=12`
 
-![결과화면](./images/api-200.png)
+- **GitHub API 응답 확인 (200 OK)** — 저장소 목록 정상 수신 및 카드 렌더링
+  ![결과화면](./images/api-200.png)
 
-## 브라우저 확인 항목: DevTools Network 탭에서 정적 리소스(style.css, main.js, theme.js, nav.js, github.js, form.js, profile.jpg) 및 API 응답(200 또는 304) 확인
+## 브라우저 확인 항목
+- DevTools Network 탭에서 정적 리소스(`style.css`, `main.js`, `theme.js`, `nav.js`, `github.js`, `form.js`, `profile.jpg`) 및 API 응답(`200` 또는 `304`) 확인
 
-![결과화면](./images/email-error.png)
-![결과화면](./images/checkall.png)
+- **폼 유효성 검사 오류 화면** — 필수값 누락·이메일 형식 오류 메시지 표시
+  ![결과화면](./images/email-error.png)
+
+- **전체 점검 완료 화면** — 주요 기능 및 콘솔/네트워크 이상 없음 확인
+  ![결과화면](./images/checkall.png)
