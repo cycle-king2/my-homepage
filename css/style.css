@@ -1,5 +1,6 @@
 :root {
-  --bg: #ffffff;
+ /* 기존 색상 변수들 ... */
+--bg: #ffffff;
   --surface: #f4f6f8;
   --text: #14181f;
   --muted: #526071;
@@ -9,6 +10,17 @@
   --radius: 12px;
   --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
   --transition: 0.25s ease;
+
+  /* 추가: body의 var(--font-sans)가 실제로 참조할 값 */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+ }
+
+ button,
+input,
+textarea,
+select {
+  font: inherit;
 }
 
 [data-theme="dark"] {
@@ -27,7 +39,7 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   background: var(--bg);
   color: var(--text);
   line-height: 1.6;
