@@ -7,6 +7,10 @@ export function initNav() {
   const header = document.querySelector("#site-header");
   const topBtn = document.querySelector("#scroll-top-btn");
 
+// HTML onclick 대신 addEventListener를 사용해 마크업과 동작을 분리하고,
+// ?.로 요소가 없는 페이지에서도 런타임 오류 없이 안전하게 바인딩한다.
+// aria-expanded를 함께 갱신해 보조기기(스크린리더)와 메뉴 열림 상태를 동기화한다
+
   hamburger?.addEventListener("click", () => {
     const isOpen = navMenu?.classList.toggle("active");
     hamburger.setAttribute("aria-expanded", String(Boolean(isOpen)));
