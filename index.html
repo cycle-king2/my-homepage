@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="light">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -27,7 +27,7 @@
   <main>
     <section id="hero" class="section hero reveal">
       <p class="eyebrow">Hello, World!</p>
-      <h1>안녕하세요, 김기동입니다.</h1>
+      <h1><span id="typing-target" aria-live="polite"></span></h1>
       <p class="lead">웹 기초와 상태 기반 UI 흐름을 직접 구현하는 개발자입니다.</p>
       <div class="cta-group">
         <a href="#projects" class="btn primary">View Projects</a>
@@ -58,7 +58,12 @@
     <section id="projects" class="section reveal">
       <div class="projects-header">
         <h2>Projects</h2>
-        <div class="filter-group" id="language-filters" aria-label="언어 필터"></div>
+        <div class="filter-group" id="filter-buttons" aria-label="언어 필터">
+          <button type="button" data-lang="ALL" class="is-active">전체</button>
+          <button type="button" data-lang="Python">Python</button>
+          <button type="button" data-lang="JavaScript">JavaScript</button>
+          <button type="button" data-lang="TypeScript">TypeScript</button>
+        </div>
       </div>
       <div id="projects-status" class="status-box" role="status" aria-live="polite"></div>
       <div id="projects-grid" class="projects-grid"></div>
@@ -66,7 +71,7 @@
 
     <section id="contact" class="section reveal">
       <h2>Contact</h2>
-      <form id="contact-form" novalidate>
+      <form id="contact-form" action="https://formspree.io/f/mljnzang" method="POST" novalidate>
         <div class="field">
           <label for="name">이름</label>
           <input id="name" name="name" type="text" required />
@@ -83,6 +88,7 @@
           <small class="error-msg" data-error-for="message"></small>
         </div>
         <button type="submit" class="btn primary">보내기</button>
+        <p id="form-status" role="status"></p>
         <p id="form-success" class="success-msg" hidden>문의가 정상적으로 접수되었습니다.</p>
       </form>
     </section>
