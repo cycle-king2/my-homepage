@@ -17,14 +17,21 @@ function renderProjectsState() {
   statusEl.innerHTML = "";
 
   if (state.status === "loading") {
-    statusEl.innerHTML = `<p>저장소 목록을 불러오는 중...</p>`;
+    statusEl.innerHTML = `
+      <div class="projects-state" role="status" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>저장소 목록을 불러오는 중...</p>
+      </div>
+    `;
     return;
   }
 
   if (state.status === "error") {
     statusEl.innerHTML = `
-      <p>${state.errorMessage || "프로젝트를 불러올 수 없습니다"}</p>
-      <button type="button" class="btn secondary" id="retry-repos-btn">다시 시도</button>
+      <div class="projects-state error" role="alert">
+        <p>${state.errorMessage || "프로젝트를 불러올 수 없습니다."}</p>
+        <button type="button" class="btn secondary" id="retry-repos-btn">다시 시도</button>
+      </div>
     `;
     document.querySelector("#retry-repos-btn")?.addEventListener("click", loadRepos);
     return;
@@ -62,7 +69,11 @@ function renderProjectsState() {
   }
 
   if (state.status === "empty" || filtered.length === 0) {
-    statusEl.innerHTML = `<p>표시할 프로젝트가 없습니다</p>`;
+    statusEl.innerHTML = `
+      <div class="projects-state">
+        <p>표시할 프로젝트가 없습니다.</p>
+      </div>
+    `;
     return;
   }
 
@@ -98,7 +109,7 @@ export async function loadRepos() {
   } catch (err) {
     state.status = "error";
     state.errorMessage =
-      err instanceof Error ? err.message : "프로젝트를 불러올 수 없습니다";
+      err instanceof Error ? err.message : "프로젝트를 불러올 수 없습니다.";
   }
 
   renderProjectsState();
